@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Walk to the Library: Bridgeport, CT | Deron Bennett</title>
+<meta name="description" content="Fewer than half of Bridgeport's residents live within a 20-minute walk of a public library. A street-network analysis of walking time to the city's six library locations.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Walk to the Library: Bridgeport, CT">
+<meta property="og:description" content="44% of Bridgeport residents live within a 20-minute walk of a public library. A street-network analysis with 2020 Census and ACS data.">
+<meta property="og:url" content="https://rokpangolin.github.io/bridgeport-library-walk/">
+<meta property="og:image" content="https://rokpangolin.github.io/bridgeport-library-walk/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f2ea; --paper-deep: #ebe6da; --ink: #1b2830; --ink-soft: #4d5b63; --rule: #cfc8b8;
+    --sea: #2c6a88; --blue: #08519c; --orange: #e8590c;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
+  a { color: var(--sea); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .wide { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  nav { padding: 22px 0; font-size: 14px; }
+  nav a { text-decoration: none; color: var(--ink-soft); }
+  nav a:hover { color: var(--ink); }
+
+  header { padding: 24px 0 40px; }
+  .kicker { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
+  h1 { font: 500 clamp(36px, 6vw, 56px)/1.05 var(--serif); margin: 0 0 14px; letter-spacing: -.01em; }
+  .dek { font: 400 clamp(18px, 2.4vw, 21px)/1.5 var(--serif); color: var(--ink-soft); margin: 0; }
+
+  figure { margin: 0 0 8px; }
+  .map img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+  figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 36px 0 8px; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stat b { display: block; font: 500 40px/1 var(--serif); color: var(--blue); margin-bottom: 8px; }
+  .stat span { font-size: 14px; color: var(--ink-soft); line-height: 1.45; display: block; }
+
+  h2 { font: 500 28px/1.2 var(--serif); margin: 44px 0 12px; }
+  p { margin: 0 0 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 8px 0 6px; }
+  th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  tbody tr:hover { background: var(--paper-deep); }
+  .note { font-size: 13px; color: var(--ink-soft); }
+
+  ol.steps { padding-left: 20px; margin: 0 0 14px; }
+  ol.steps li { margin-bottom: 8px; }
+  .tags { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-size: 12.5px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 99px; color: var(--ink-soft); background: #fff8; }
+
+  .downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 0; }
+  .btn { display: inline-block; text-decoration: none; font: 600 14px var(--sans); padding: 10px 16px; border-radius: 6px; border: 1px solid var(--ink); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
+
+  footer { margin-top: 64px; padding: 26px 0 40px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-soft); }
+
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr; gap: 14px; }
+    th, td { padding: 8px 6px; }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap"><nav><a href="https://rokpangolin.github.io/">&larr; Deron Bennett · Maps and spatial data</a></nav></div>
+
+<header class="wrap">
+  <p class="kicker">Network analysis · Print map · Bridgeport, CT</p>
+  <h1>A Walk to the Library</h1>
+  <p class="dek">Fewer than half of Bridgeport's residents live within a 20-minute walk of a public library. The gaps fall mostly across the West End, the North End and the upper East End.</p>
+</header>
+
+<div class="wide">
+  <figure class="map">
+    <a href="bridgeport-library-walk.png"><img src="map.webp" width="1400" height="2164" alt="Map of Bridgeport, Connecticut, with each Census block shaded by walking time to the nearest public library, from pale blue (under 5 minutes) to dark navy (over 30 minutes). Orange and yellow lines mark the 10- and 20-minute walking areas around the six library locations."></a>
+    <figcaption>The 11 × 17 inch print map. Click for the full 300 dpi image.</figcaption>
+  </figure>
+</div>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><b>44%</b><span>of Bridgeport's 148,654 residents live within a 20-minute walk of a library</span></div>
+    <div class="stat"><b>18%</b><span>are within a 10-minute walk, about one person in six</span></div>
+    <div class="stat"><b>22 min</b><span>is the median walk: half of residents walk longer than this</span></div>
+  </div>
+
+  <h2>What the map shows</h2>
+  <p>Bridgeport's six library locations each sit in a pool of short walks, shown in pale blue inside the orange 10-minute line. Between them the walks get long fast. A wide band of dark navy runs from the North End down through Brooklawn and the West Side, where most homes are more than 30 minutes on foot from any branch. A second gap covers the upper East End along the Stratford line.</p>
+  <p>The branches do lean toward the people who rely on walking most. People in households without a car (53%) and people below the poverty line (51%) are a little more likely than residents overall to be within 20 minutes. Even so, about half of each group is farther away, and for them a library visit means a long walk, a bus or not going.</p>
+  <p>The downtown Burroughs-Saden Main Library is the nearest library for more people than any other location, 38,608, but only 1,160 of them can reach it in 10 minutes. Downtown has few homes, so most of the people it serves live 10 to 20 minutes away or more.</p>
+
+  <h2>Branch by branch</h2>
+  <table>
+    <thead><tr><th>Nearest library</th><th>Residents</th><th>Within 10 min</th><th>Within 20 min</th></tr></thead>
+    <tbody>
+      <tr><td>Main Library (Burroughs-Saden)</td><td>38,608</td><td>3%</td><td>42%</td></tr>
+      <tr><td>East Side</td><td>36,519</td><td>24%</td><td>46%</td></tr>
+      <tr><td>North</td><td>25,579</td><td>6%</td><td>25%</td></tr>
+      <tr><td>Beardsley</td><td>19,838</td><td>20%</td><td>42%</td></tr>
+      <tr><td>Black Rock</td><td>15,571</td><td>36%</td><td>64%</td></tr>
+      <tr><td>Newfield</td><td>12,539</td><td>39%</td><td>60%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Residents whose nearest library on foot is that location, and the share of them within each walk time. Sorted by residents.</p>
+  <p>The North Branch serves a large, spread-out part of the city: only a quarter of the people who live nearest to it are within 20 minutes. Black Rock and Newfield are the most walkable, each reaching about six in ten of their neighbors within 20 minutes.</p>
+
+  <table>
+    <thead><tr><th>Group</th><th>People</th><th>Within 10 min</th><th>Within 20 min</th></tr></thead>
+    <tbody>
+      <tr><td>All residents</td><td>148,654</td><td>17.6%</td><td>44.0%</td></tr>
+      <tr><td>Children under 18</td><td>34,938</td><td>17.5%</td><td>44.0%</td></tr>
+      <tr><td>In households without a car</td><td>28,359</td><td>18.1%</td><td>53.3%</td></tr>
+      <tr><td>Below the poverty line</td><td>34,177</td><td>17.2%</td><td>50.7%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Car ownership and poverty are ACS survey estimates for block groups, shared out to blocks by population, so treat them as close rather than exact.</p>
+
+  <h2>How it was made</h2>
+  <ol class="steps">
+    <li><b>Streets.</b> Every walkable street and path in Bridgeport, plus 2 km beyond the city line, from OpenStreetMap using osmnx.</li>
+    <li><b>Libraries.</b> The six Bridgeport Public Library locations, geocoded and snapped to the street network.</li>
+    <li><b>Walk times.</b> One shortest-path run from all six libraries at once gives the walking distance from every street corner to its nearest branch, converted to minutes at 4.8 km/h (3 mph).</li>
+    <li><b>People.</b> Each 2020 Census block gets its population, its under-18 population and the walk time from its center. Blocks that are entirely water are dropped.</li>
+    <li><b>Who depends on walking.</b> ACS 2019–2023 figures for households without a car and income below the poverty line, shared from block groups to blocks by population. Since 2022 the ACS uses Connecticut's planning regions instead of counties, so blocks are matched on tract and block group codes.</li>
+    <li><b>Walk zones.</b> The 10- and 20-minute areas are drawn from the street network itself, not as circles, then styled and laid out in QGIS.</li>
+  </ol>
+  <p>The whole analysis is one Python script that reruns in about a minute.</p>
+  <ul class="tags">
+    <li>Python</li><li>osmnx</li><li>NetworkX</li><li>GeoPandas</li><li>pygris</li><li>Census API</li><li>QGIS</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <p>Walk times assume an even 3 mph on the mapped network. They don't account for hills, busy crossings, how safe a route feels, or how easily someone gets around, so many real walks take longer. Library opening hours and services also vary by branch and aren't part of this measure.</p>
+
+  <h2>Downloads</h2>
+  <div class="downloads">
+    <a class="btn primary" href="bridgeport-library-walk.pdf">Print map (PDF)</a>
+    <a class="btn" href="bridgeport-library-walk.png">Full image (PNG, 300 dpi)</a>
+  </div>
+
+  <h2>Sources</h2>
+  <p class="note">Streets: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Population: U.S. Census Bureau, 2020 Census Redistricting Data (P.L. 94-171). Car ownership and poverty: U.S. Census Bureau, American Community Survey 2019–2023 5-year estimates. Boundaries: Census TIGER/Line. Library locations: <a href="https://bportlibrary.org/">Bridgeport Public Library</a>.</p>
+</main>
+
+<footer class="wrap">
+  Map and analysis by Deron Bennett · <a href="https://rokpangolin.github.io/">rokpangolin.github.io</a>
+</footer>
+</body>
+</html>
