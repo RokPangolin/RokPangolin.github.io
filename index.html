@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #f5f2ea;
@@ -25,8 +25,12 @@
     --rule: #cfc8b8;
     --sea: #2c6a88;
     --sea-light: #d7e4e8;
-    --serif: "Newsreader", Georgia, "Times New Roman", serif;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Type system: Bebas Neue for display and headlines (logotype, titles,
+       chips, numbering), Playfair Display for accents and subheads,
+       DM Mono for body text and captions. */
+    --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    --accent: "Playfair Display", Georgia, "Times New Roman", serif;
+    --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -34,7 +38,7 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font: 16px/1.6 var(--sans);
+    font: 15px/1.7 var(--mono);
   }
   a { color: var(--sea); }
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
@@ -60,23 +64,25 @@
   }
   .eyebrow {
     position: relative;
-    font-size: 12px; font-weight: 600;
-    letter-spacing: .14em; text-transform: uppercase;
+    font-family: var(--display);
+    font-size: 18px; font-weight: 400;
+    letter-spacing: .12em; text-transform: uppercase;
     color: var(--sea);
-    margin: 0 0 18px;
+    margin: 0 0 14px;
   }
   h1 {
     position: relative;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(40px, 7vw, 68px);
-    line-height: 1.05;
-    letter-spacing: -.01em;
-    margin: 0 0 18px;
+    font-size: clamp(60px, 11vw, 112px);
+    line-height: .92;
+    letter-spacing: .01em;
+    margin: 0 0 20px;
   }
   .lede {
     position: relative;
-    font-family: var(--serif);
+    font-family: var(--accent);
+    font-style: italic;
     font-size: clamp(19px, 2.4vw, 23px);
     line-height: 1.45;
     color: var(--ink-soft);
@@ -86,8 +92,9 @@
 
   section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
   h2 {
-    font-size: 12px; font-weight: 600;
-    letter-spacing: .14em; text-transform: uppercase;
+    font-family: var(--display);
+    font-size: 22px; font-weight: 400;
+    letter-spacing: .1em; text-transform: uppercase;
     color: var(--ink-soft);
     margin: 0 0 28px;
   }
@@ -110,21 +117,23 @@
   .thumb svg, .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .card-body { padding: 24px 26px 26px; }
   .card h3 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 28px;
-    line-height: 1.15;
-    margin: 0 0 6px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: .02em;
+    margin: 0 0 8px;
   }
-  .meta { font-size: 13px; color: var(--ink-soft); margin: 0 0 14px; }
+  .meta { font-size: 12px; color: var(--ink-soft); margin: 0 0 14px; }
   .card p.desc { margin: 0 0 16px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .tags li {
-    font-size: 12px; font-weight: 500;
+    font-family: var(--display);
+    font-size: 15px; font-weight: 400; letter-spacing: .06em; line-height: 1.2;
     background: var(--sea-light); color: var(--sea);
-    padding: 3px 9px; border-radius: 99px;
+    padding: 4px 10px 3px; border-radius: 99px;
   }
-  .go { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 14px; color: var(--sea); }
+  .go { display: inline-block; margin-top: 18px; font-weight: 500; font-size: 13px; color: var(--sea); }
   @media (min-width: 760px) {
     .card { grid-template-columns: 1.15fr 1fr; }
     .thumb { aspect-ratio: auto; min-height: 320px; }
@@ -138,23 +147,23 @@
     padding: 16px 0; border-top: 1px solid var(--rule);
   }
   .next li:last-child { border-bottom: 1px solid var(--rule); }
-  .next .n { font-family: var(--serif); font-size: 22px; color: var(--sea); line-height: 1.2; }
-  .next strong { font-family: var(--serif); font-weight: 500; font-size: 20px; display: block; line-height: 1.25; }
-  .next span.d { font-size: 14px; color: var(--ink-soft); }
+  .next .n { font-family: var(--display); font-size: 34px; color: var(--sea); line-height: 1; }
+  .next strong { font-family: var(--accent); font-weight: 500; font-size: 20px; display: block; line-height: 1.25; }
+  .next span.d { font-size: 13px; color: var(--ink-soft); }
   @media (min-width: 760px) { .next { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
 
   /* About and toolkit */
   .about { display: grid; gap: 36px; }
   .about p { margin: 0 0 14px; max-width: 36em; }
-  .about p:first-child { font-family: var(--serif); font-size: 20px; line-height: 1.5; }
+  .about p:first-child { font-family: var(--accent); font-style: italic; font-size: 21px; line-height: 1.5; }
   .kit dl { margin: 0; display: grid; gap: 14px; }
-  .kit dt { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .kit dt { font-family: var(--display); font-size: 17px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
   .kit dd { margin: 2px 0 0; }
   @media (min-width: 760px) { .about { grid-template-columns: 1.5fr 1fr; gap: 56px; } }
 
-  footer { padding: 36px 0 56px; font-size: 14px; color: var(--ink-soft); }
+  footer { padding: 36px 0 56px; font-size: 13px; color: var(--ink-soft); }
   footer .links { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 10px; }
-  footer a { font-weight: 600; text-decoration: none; }
+  footer a { font-weight: 500; text-decoration: none; }
 </style>
 </head>
 <body>
